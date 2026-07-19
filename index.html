@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yt-dlp Guide - Beginner</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f4f7fb;color:#1f2937}
+.hero{background:#111827;color:#fff;padding:60px 20px;text-align:center}
+.container{max-width:960px;margin:auto;padding:24px}
+.card{background:#fff;border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.step{display:inline-block;background:#2563eb;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700}
+pre{background:#0f172a;color:#a5f3fc;padding:14px;border-radius:10px;overflow:auto}
+.note{background:#eff6ff;border-left:4px solid #2563eb;padding:12px;border-radius:8px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left}
+
+/* ย้าย CSS ที่หลุดอยู่ด้านล่างขึ้นมาไว้ตรงนี้ */
+hr{
+border:none;
+border-top:1px solid #e5e7eb;
+margin:24px 0;
+}
+code{
+background:#eef2ff;
+padding:2px 6px;
+border-radius:6px;
+font-family:monospace;
+}
+th{
+background:#f8fafc;
+}
+tr:hover{
+background:#f9fafb;
+}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>🎬 yt-dlp Guide</h1>
+<p>คู่มือสำหรับผู้เริ่มต้น ใช้งานได้ทั้ง macOS และ Windows</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<span class="step">STEP 1</span>
+<h2>เปิด Terminal / PowerShell</h2>
+
+<h3>🍎 macOS</h3>
+<p><b>วิธีที่ง่ายที่สุด</b></p>
+<ol>
+<li>กด <b>⌘ Command + Space</b></li>
+<li>พิมพ์คำว่า</li>
+</ol>
+<pre>Terminal</pre>
+<p>กด Enter หรือคลิกแอป Terminal</p>
+
+<p><b>อีกวิธี</b></p>
+<pre>Applications
+└── Utilities
+    └── Terminal</pre>
+
+<div class="note">
+เมื่อเปิดสำเร็จ จะเห็นหน้าตาคล้าย ๆ แบบนี้ (แต่ละเครื่องอาจไม่เหมือนกัน)
+</div>
+
+<pre>Last login: ...
+
+MacBook-Air ~ %</pre>
+
+<hr>
+
+<h3>🪟 Windows</h3>
+<ol>
+<li>กดปุ่ม Windows บนคีย์บอร์ด</li>
+<li>พิมพ์</li>
+</ol>
+
+<pre>PowerShell</pre>
+
+<p>หรือ</p>
+
+<pre>Windows Terminal</pre>
+
+<p>แล้วกด Enter</p>
+
+<pre>PS C:\Users\YourName></pre>
+</div>
+
+<!-- เพิ่ม STEP 2 ที่ขาดหายไปเพื่อให้คู่มือสมบูรณ์สำหรับมือใหม่ -->
+<div class="card">
+<span class="step">STEP 2</span>
+<h2>ติดตั้ง yt-dlp (ทำครั้งแรกครั้งเดียว)</h2>
+
+<h3>🍎 macOS</h3>
+<p>พิมพ์คำสั่งนี้ใน Terminal เพื่อติดตั้งผ่าน Homebrew:</p>
+<pre>brew install yt-dlp ffmpeg</pre>
+
+<hr>
+
+<h3>🪟 Windows</h3>
+<p>พิมพ์คำสั่งนี้ใน PowerShellเพื่อติดตั้งผ่าน Winget:</p>
+<pre>winget install yt-dlp</pre>
+<pre>winget install Gyan.FFmpeg</pre>
+</div>
+
+<div class="card">
+<span class="step">STEP 3</span>
+<h2>คำสั่งที่ใช้บ่อย (Commands)</h2>
+
+<table>
+<tr>
+<th>ผลลัพธ์ที่ต้องการ</th>
+<th>คำสั่ง (Command)</th>
+</tr>
+
+<tr>
+<td><b>ดาวน์โหลดวิดีโอทั่วไป (MP4)</b></td>
+<td>
+<pre>yt-dlp "URL"</pre>
+</td>
+</tr>
+
+<tr>
+<td><b>บังคับให้เป็นไฟล์ MP4</b></td>
+<td>
+<pre>yt-dlp --merge-output-format mp4 "URL"</pre>
+</td>
+</tr>
+
+<tr>
+<td><b>ดาวน์โหลดเฉพาะเสียง (MP3)</b></td>
+<td>
+<pre>yt-dlp -x --audio-format mp3 "URL"</pre>
+</td>
+</tr>
+
+<tr>
+<td><b>ดาวน์โหลดเฉพาะเสียง (WAV)</b></td>
+<td>
+<pre>yt-dlp -x --audio-format wav "URL"</pre>
+</td>
+</tr>
+
+<tr>
+<td><b>ดาวน์โหลดเฉพาะเสียง (FLAC)</b></td>
+<td>
+<pre>yt-dlp -x --audio-format flac "URL"</pre>
+</td>
+</tr>
+</table>
+
+<div class="note">
+<strong>URL</strong> คือ ลิงก์ของ YouTube, TikTok, Facebook หรือ X ที่ต้องการดาวน์โหลด
+</div>
+
+<div class="card">
+<span class="step">STEP 4</span>
+<h2>การจัดการโฟลเดอร์ (Folder)</h2>
+
+<h3>🍎 macOS</h3>
+<p><b>เปิดโฟลเดอร์ปัจจุบันบน Finder:</b></p>
+<pre>open .</pre>
+<p><b>ดูตำแหน่งโฟลเดอร์ปัจจุบัน:</b></p>
+<pre>pwd</pre>
+
+<hr>
+
+<h3>🪟 Windows</h3>
+<p><b>เปิดโฟลเดอร์ปัจจุบันบน File Explorer:</b></p>
+<pre>explorer .</pre>
+<p><b>ดูตำแหน่งโฟลเดอร์ (PowerShell):</b></p>
+<pre>pwd</pre>
+
+<div class="note">
+<b>💡 เคล็ดลับ:</b> ปกติแล้วไฟล์ที่ดาวน์โหลดมาจะไปอยู่ในโฟลเดอร์ที่คุณกำลังเปิดใช้งานอยู่ใน Terminal/PowerShell ณ ขณะนั้น การใช้คำสั่ง <code>open .</code> หรือ <code>explorer .</code> จะช่วยให้หาไฟล์เจอได้ทันทีครับ
+</div>
+</div>
+
+<div class="card">
+<span class="step">STEP 5</span>
+<h2>เว็บไซต์ที่รองรับ</h2>
+
+<table>
+<tr>
+<th>Platform</th>
+<th>สถานะการรองรับ</th>
+</tr>
+<tr>
+<td>▶️ YouTube</td>
+<td>✅ รองรับ</td>
+</tr>
+<tr>
+<td>🎵 TikTok</td>
+<td>✅ รองรับ</td>
+</tr>
+<tr>
+<td>📘 Facebook</td>
+<td>✅ รองรับ</td>
+</tr>
+<tr>
+<td>𝕏 X (Twitter)</td>
+<td>✅ รองรับ</td>
+</tr>
+</table>
+
+<div class="note">
+นอกจากนี้ยังรองรับเว็บไซต์วิดีโออื่น ๆ อีกมากกว่า 1,000 เว็บไซต์ทั่วโลก ทั้งนี้ขึ้นอยู่กับการอัปเดตระบบของแต่ละแพลตฟอร์ม
+</div>
+</div>
+
+<div class="card">
+<span class="step">Tips</span>
+<h2>คำแนะนำเพิ่มเติม</h2>
+<ul>
+<li>วางลิงก์วิดีโอแทนที่คำว่า <b>URL</b> ในคำสั่งด้านบน</li>
+<li>หากต้องการแปลงเป็นไฟล์เสียงที่มีคุณภาพสูงสุด แนะนำให้ติดตั้ง <code>ffmpeg</code> ควบคู่ไปด้วย (เพิ่มไว้ให้ใน STEP 2 แล้ว)</li>
+<li>ก่อนเริ่มดาวน์โหลด แนะนำให้พิมพ์คำสั่ง <code>cd</code> ตามด้วยโฟลเดอร์ที่ต้องการ เช่น <code>cd Downloads</code> เพื่อให้ไฟล์ไปเซฟในที่ที่เราต้องการหาได้ง่าย ๆ</li>
+</ul>
+</div>
+</body>
+</html>
