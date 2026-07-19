@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>yt-dlp Guide - Beginner</title>
 <style>
+/* --- สไตล์สำหรับหน้าจอคอมพิวเตอร์ (Desktop First) --- */
 body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f4f7fb;color:#1f2937}
 .hero{background:#111827;color:#fff;padding:60px 20px;text-align:center}
 .container{max-width:960px;margin:auto;padding:24px}
@@ -14,24 +15,55 @@ pre{background:#0f172a;color:#a5f3fc;padding:14px;border-radius:10px;overflow:au
 .note{background:#eff6ff;border-left:4px solid #2563eb;padding:12px;border-radius:8px}
 table{width:100%;border-collapse:collapse}
 td,th{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left}
+hr{border:none;border-top:1px solid #e5e7eb;margin:24px 0}
+code{background:#eef2ff;padding:2px 6px;border-radius:6px;font-family:monospace}
+th{background:#f8fafc}
+tr:hover{background:#f9fafb}
 
-/* ย้าย CSS ที่หลุดอยู่ด้านล่างขึ้นมาไว้ตรงนี้ */
-hr{
-border:none;
-border-top:1px solid #e5e7eb;
-margin:24px 0;
-}
-code{
-background:#eef2ff;
-padding:2px 6px;
-border-radius:6px;
-font-family:monospace;
-}
-th{
-background:#f8fafc;
-}
-tr:hover{
-background:#f9fafb;
+/* ========================================================
+   📱 สไตล์พิเศษสำหรับมือถือ (รวมถึง iPhone 13) 
+   จะทำงานเมื่อหน้าจอมีความกว้างไม่เกิน 768px
+   ======================================================== */
+@media screen and (max-width: 768px) {
+  /* 1. ลดขนาดพื้นที่รอบข้างลงเพื่อให้เหลือพื้นที่แสดงเนื้อหามากขึ้น */
+  .hero { padding: 40px 16px; }
+  .container { padding: 12px; }
+  .card { padding: 16px; margin: 12px 0; border-radius: 12px; }
+  
+  /* 2. ปรับขนาดตัวอักษรหัวข้อหลักให้เล็กลงพอดีกับจอมือถือ ไม่ล้นทะลัก */
+  .hero h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.4rem; }
+  h3 { font-size: 1.1rem; }
+  
+  /* 3. จัดสไตล์กล่องคำสั่ง (pre) ให้ตัวอักษรเล็กลงนิดนึงเพื่อให้เห็นคำสั่งยาว ๆ ได้ครบ */
+  pre { font-size: 14px; padding: 10px; }
+
+  /* 4. สลับการจัดเรียงตารางใน STEP 3 ให้กลายเป็นการ์ดเรียงลงมาแทน (ตารางปกติจะเบียดกันจนอ่านยากมากในมือถือ) */
+  table, thead, tbody, th, td, tr { 
+    display: block; 
+  }
+  
+  /* ซ่อนหัวข้อตารางบนมือถือ */
+  thead tr, th { 
+    position: absolute; 
+    top: -9999px; 
+    left: -9999px; 
+  }
+  
+  /* เปลี่ยนแต่ละแถวให้กลายเป็นการ์ดย่อย ๆ แยกจากกัน */
+  tr { 
+    border: 1px solid #e5e7eb; 
+    border-radius: 8px; 
+    margin-bottom: 12px; 
+    padding: 10px; 
+    background: #f8fafc;
+  }
+  
+  /* จัดตำแหน่งช่องผลลัพธ์และช่องคำสั่งให้อยู่คนละบรรทัดกัน */
+  td { 
+    border: none; 
+    padding: 6px 0; 
+  }
 }
 </style>
 </head>
@@ -83,12 +115,11 @@ MacBook-Air ~ %</pre>
 
 <pre>Windows Terminal</pre>
 
-<p>แล้วกด Enter</p>
+<p>\แล้วกด Enter</p>
 
 <pre>PS C:\Users\YourName></pre>
 </div>
 
-<!-- เพิ่ม STEP 2 ที่ขาดหายไปเพื่อให้คู่มือสมบูรณ์สำหรับมือใหม่ -->
 <div class="card">
 <span class="step">STEP 2</span>
 <h2>ติดตั้ง yt-dlp (ทำครั้งแรกครั้งเดียว)</h2>
@@ -110,50 +141,40 @@ MacBook-Air ~ %</pre>
 <h2>คำสั่งที่ใช้บ่อย (Commands)</h2>
 
 <table>
-<tr>
-<th>ผลลัพธ์ที่ต้องการ</th>
-<th>คำสั่ง (Command)</th>
-</tr>
-
-<tr>
-<td><b>ดาวน์โหลดวิดีโอทั่วไป (MP4)</b></td>
-<td>
-<pre>yt-dlp "URL"</pre>
-</td>
-</tr>
-
-<tr>
-<td><b>บังคับให้เป็นไฟล์ MP4</b></td>
-<td>
-<pre>yt-dlp --merge-output-format mp4 "URL"</pre>
-</td>
-</tr>
-
-<tr>
-<td><b>ดาวน์โหลดเฉพาะเสียง (MP3)</b></td>
-<td>
-<pre>yt-dlp -x --audio-format mp3 "URL"</pre>
-</td>
-</tr>
-
-<tr>
-<td><b>ดาวน์โหลดเฉพาะเสียง (WAV)</b></td>
-<td>
-<pre>yt-dlp -x --audio-format wav "URL"</pre>
-</td>
-</tr>
-
-<tr>
-<td><b>ดาวน์โหลดเฉพาะเสียง (FLAC)</b></td>
-<td>
-<pre>yt-dlp -x --audio-format flac "URL"</pre>
-</td>
-</tr>
+<thead>
+  <tr>
+    <th>ผลลัพธ์ที่ต้องการ</th>
+    <th>คำสั่ง (Command)</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><b>ดาวน์โหลดวิดีโอทั่วไป (MP4)</b></td>
+    <td><pre>yt-dlp "URL"</pre></td>
+  </tr>
+  <tr>
+    <td><b>บังคับให้เป็นไฟล์ MP4</b></td>
+    <td><pre>yt-dlp --merge-output-format mp4 "URL"</pre></td>
+  </tr>
+  <tr>
+    <td><b>ดาวน์โหลดเฉพาะเสียง (MP3)</b></td>
+    <td><pre>yt-dlp -x --audio-format mp3 "URL"</pre></td>
+  </tr>
+  <tr>
+    <td><b>ดาวน์โหลดเฉพาะเสียง (WAV)</b></td>
+    <td><pre>yt-dlp -x --audio-format wav "URL"</pre></td>
+  </tr>
+  <tr>
+    <td><b>ดาวน์โหลดเฉพาะเสียง (FLAC)</b></td>
+    <td><pre>yt-dlp -x --audio-format flac "URL"</pre></td>
+  </tr>
+</tbody>
 </table>
 
 <div class="note">
 <strong>URL</strong> คือ ลิงก์ของ YouTube, TikTok, Facebook หรือ X ที่ต้องการดาวน์โหลด
 </div>
+</div> <!-- แก้ไขปิด div card ของ step 3 ที่โค้ดเดิมลืมปิดไว้ด้วยครับ -->
 
 <div class="card">
 <span class="step">STEP 4</span>
@@ -183,26 +204,30 @@ MacBook-Air ~ %</pre>
 <h2>เว็บไซต์ที่รองรับ</h2>
 
 <table>
-<tr>
-<th>Platform</th>
-<th>สถานะการรองรับ</th>
-</tr>
-<tr>
-<td>▶️ YouTube</td>
-<td>✅ รองรับ</td>
-</tr>
-<tr>
-<td>🎵 TikTok</td>
-<td>✅ รองรับ</td>
-</tr>
-<tr>
-<td>📘 Facebook</td>
-<td>✅ รองรับ</td>
-</tr>
-<tr>
-<td>𝕏 X (Twitter)</td>
-<td>✅ รองรับ</td>
-</tr>
+<thead>
+  <tr>
+    <th>Platform</th>
+    <th>สถานะการรองรับ</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>▶️ YouTube</td>
+    <td>✅ รองรับ</td>
+  </tr>
+  <tr>
+    <td>🎵 TikTok</td>
+    <td>✅ รองรับ</td>
+  </tr>
+  <tr>
+    <td>📘 Facebook</td>
+    <td>✅ รองรับ</td>
+  </tr>
+  <tr>
+    <td>𝕏 X (Twitter)</td>
+    <td>✅ รองรับ</td>
+  </tr>
+</tbody>
 </table>
 
 <div class="note">
@@ -218,6 +243,7 @@ MacBook-Air ~ %</pre>
 <li>หากต้องการแปลงเป็นไฟล์เสียงที่มีคุณภาพสูงสุด แนะนำให้ติดตั้ง <code>ffmpeg</code> ควบคู่ไปด้วย (เพิ่มไว้ให้ใน STEP 2 แล้ว)</li>
 <li>ก่อนเริ่มดาวน์โหลด แนะนำให้พิมพ์คำสั่ง <code>cd</code> ตามด้วยโฟลเดอร์ที่ต้องการ เช่น <code>cd Downloads</code> เพื่อให้ไฟล์ไปเซฟในที่ที่เราต้องการหาได้ง่าย ๆ</li>
 </ul>
+</div>
 </div>
 </body>
 </html>
